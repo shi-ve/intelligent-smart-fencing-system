@@ -80,8 +80,61 @@ The system consists of the following functional blocks:
 - Voltage Divider Principle
 - Ohm's Law
 - GSM AT Commands
+  
+## 8. Arduino Software Implementation
 
-## 8. Results Reported
+The FIDS prototype uses an Arduino Uno R3 to monitor voltage variations across a resistive sensing fence wire.
+
+### 8.1 Pin Configuration
+
+| Component | Arduino Connection |
+|---|---|
+| Resistive fence wire output | A0 |
+| Active buzzer | Digital Pin 8 |
+| SIM800L TX | Arduino RX (D10) |
+| SIM800L RX | Arduino TX (D11) |
+
+### 8.2 Program Configuration
+
+| Parameter | Value |
+|---|---|
+| Total fence length | 10 metres |
+| ADC resolution | 10-bit (0–1023) |
+| Disturbance threshold | 20 ADC counts |
+| Sensor sampling interval | 100 ms |
+| ADC readings averaged | 10 |
+| SMS interval | 30 seconds |
+
+### 8.3 Program Working
+
+1. The Arduino initializes the sensor, buzzer, serial communication and GSM module.
+2. It reads ten analog samples from the sensing wire and calculates their average.
+3. The current ADC reading is compared with the previous reading.
+4. If the difference reaches the configured threshold, the system identifies a disturbance.
+5. The buzzer is activated.
+6. The program estimates the disturbance location using the ADC value and total fence length.
+7. The SIM800L module sends an SMS alert, subject to the configured SMS interval.
+
+### 8.4 Distance Estimation
+
+The program uses the following calculation:
+
+Distance = (ADC Value / 1023) × Total Fence Length
+
+For the 10-metre prototype:
+
+Distance = (ADC Value / 1023) × 10
+
+This calculation assumes a uniform resistive wire and a properly calibrated voltage-divider arrangement.
+
+### 8.5 Software Limitations
+
+- The detection logic identifies changes between consecutive readings; it does not independently confirm a persistent disturbance.
+- The distance estimate depends on wire uniformity and calibration.
+- GSM delivery confirmation is not checked by the current implementation.
+- The disturbance threshold may require adjustment based on actual operating conditions.
+
+## 9. Results Reported
 
 According to the project presentation:
 
@@ -92,28 +145,28 @@ According to the project presentation:
 
 These values are presentation-reported results.
 
-## 9. Progress Achieved
+## 10. Progress Achieved
 
 - System architecture completed.
 - Detection logic finalized.
 - Components selected.
 - Basic circuit designed.
 
-## 10. Future Scope
+## 11. Future Scope
 
 - IoT-based remote alerts.
 - FPGA-based implementation.
 - Pattern-based intrusion detection.
 - VLSI chip design.
 
-## 11. Limitations
+## 12. Limitations
 
 - Detection accuracy depends on the uniformity and calibration of the resistive wire.
 - Environmental disturbances may cause false alerts.
 - GSM notifications depend on network availability.
 - Further testing is required to establish reliability under different operating conditions.
 
-## 12. Conclusion
+## 13. Conclusion
 
 The Fence Intrusion Detection System demonstrates the application of embedded systems, analog voltage measurement and GSM communication for perimeter security.
 
