@@ -24,21 +24,20 @@ A GSM module is used to send an SMS notification containing the estimated intrus
 - Generate a local alert using a buzzer.
 - Send an SMS notification through GSM communication.
 
+
 ## Working Principle
 
-The system operates using the following principle:
+The Fence Intrusion Detection System uses a resistive wire as a sensing element.
 
-1. A 5V supply is applied across a uniform resistive fence wire.
-2. The fence behaves like a linear voltage divider.
-3. A disturbance changes the voltage at the corresponding point.
-4. Arduino reads the analog voltage through its A0 pin.
-5. The ADC reading is converted into an approximate distance.
-6. If a disturbance is detected, the buzzer is activated.
-7. The GSM module sends an SMS containing the estimated intrusion distance.
+1. A 5V supply is applied across the resistive fence wire.
+2. The fence wire behaves as a linear voltage divider.
+3. When an intrusion or disturbance occurs, the voltage at the sensing point changes.
+4. Arduino Uno R3 reads the analog voltage through its ADC (A0).
+5. The controller calculates the estimated intrusion distance using the voltage-divider principle.
+6. If an intrusion is detected, the 5V active buzzer is activated.
+7. The SIM800L GSM module sends an SMS notification containing the estimated intrusion distance.
 
-## Distance Calculation
-
-The intrusion distance is estimated using:
+### Distance Calculation
 
 Distance = (Analog Value / 1023) × Total Fence Length
 
@@ -55,30 +54,39 @@ The system is organized into multiple functional blocks:
 1. Sensor Layer: Detects vibration or wire-break disturbances.
 2. Signal Conditioning: Stabilizes the detected signal.
 3. Decision Logic: Identifies the intrusion zone.
-4. Controller: Processes analog input and calculates the estimated location.
-5. Alert System: Activates the buzzer and GSM notification.
+4. Controller: Arduino Uno processes the analog input through its ADC and calculates the estimated intrusion location.
+5.  Alert System: Activates the buzzer and GSM notification.
+
 
 ## Hardware Components
 
-| Component | Purpose |
-|---|---|
-| Arduino / ESP32 | Main controller |
-| Resistive fence wire | Voltage-divider-based location detection |
-| Sensors | Vibration or wire-break detection |
-| GSM module | SMS notification |
-| Buzzer | Local intrusion alert |
-| Voltage regulation and circuit components | Power and interfacing |
+| S.No. | Component | Specification / Purpose |
+|---|---|---|
+| 1 | Arduino Uno R3 | ATmega328P microcontroller |
+| 2 | SIM800L GSM Module | Sends SMS intrusion alerts |
+| 3 | Resistive Wire | Sensing fence for intrusion location detection |
+| 4 | Active Buzzer | 5V audible intrusion alert |
+| 5 | L7805CV Voltage Regulator | Voltage regulation |
+| 6 | Resistor | 1.8 kΩ |
+| 7 | Resistor | 100 Ω |
+| 8 | Breadboard | Circuit prototyping |
+| 9 | Jumper Wires | Electrical connections |
+| 10 | DC Power Supply | System power |
+| 11 | GSM Antenna | GSM signal reception and transmission |
+| 12 | SIM Card | GSM network connectivity |
 
-Note: The exact controller board, sensor models and GSM module model should be confirmed from the actual prototype documentation.
 
-## Software and Concepts
 
-- Embedded C/C++ 
+## Software and Technologies
+
 - Arduino IDE
+- Embedded C/C++ (Arduino framework)
+- Arduino Uno R3 (ATmega328P)
 - Analog-to-Digital Conversion (ADC)
 - Ohm's Law
 - Voltage Divider Principle
-- GSM communication
+- GSM AT Commands
+
 
 ## Results Reported in the Project Presentation
 
