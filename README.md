@@ -60,22 +60,48 @@ The system is organized into multiple functional blocks:
 
 ## Hardware Components
 
-| S.No. | Component | Specification / Purpose |
-|---|---|---|
-| 1 | Arduino Uno R3 | ATmega328P microcontroller |
-| 2 | SIM800L GSM Module | Sends SMS intrusion alerts |
-| 3 | Resistive Wire | Sensing fence for intrusion location detection |
-| 4 | Active Buzzer | 5V audible intrusion alert |
-| 5 | L7805CV Voltage Regulator | Voltage regulation |
-| 6 | Resistor | 1.8 kΩ |
-| 7 | Resistor | 100 Ω |
-| 8 | Breadboard | Circuit prototyping |
-| 9 | Jumper Wires | Electrical connections |
-| 10 | DC Power Supply | System power |
-| 11 | GSM Antenna | GSM signal reception and transmission |
-| 12 | SIM Card | GSM network connectivity |
+- Arduino Uno R3 (ATmega328P)
+- SIM800L GSM Module
+- Resistive sensing fence wire
+- 5V Active Buzzer
+- L7805CV Voltage Regulator
+- 1.8 kΩ Resistor
+- 100 Ω Resistor
+- Breadboard
+- Jumper Wires
+- DC Power Supply
+- GSM Antenna
+- SIM Card
 
+## Software Implementation
 
+The system is programmed using Arduino C/C++.
+
+### Pin Configuration
+
+| Component | Arduino Pin |
+|---|---|
+| Resistive Fence Sensor | A0 |
+| Active Buzzer | D8 |
+| SIM800L TX | D10 (Arduino RX) |
+| SIM800L RX | D11 (Arduino TX) |
+
+### Detection Logic
+
+- Reads analog voltage from the resistive fence wire.
+- Averages 10 sensor readings to reduce noise.
+- Compares consecutive ADC readings.
+- Detects a disturbance when the difference reaches 20 ADC counts.
+- Activates the buzzer and estimates the intrusion distance.
+- Sends an SMS alert through the SIM800L module, with a 30-second SMS interval.
+
+## Source Code
+
+The original Arduino implementation is available in the [`src`](src/) directory.
+
+- [Arduino Source Code](src/FIDS_Arduino_Code.ino)
+- [Source Code Documentation](src/README.md)
+- [Detailed Project Documentation](docs/project-details.md)
 
 ## Software and Technologies
 
@@ -128,3 +154,5 @@ The prototype demonstrates the application of embedded systems, analog interfaci
 ## Documentation
 
 Refer to the `docs/` directory for the project presentation, report, circuit information and implementation details.
+
+
